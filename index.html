@@ -156,6 +156,8 @@ section{padding:130px 0}
 .stone .txt{padding:22px 26px 4px}
 .stone .grp{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
 .stone h3{font-size:26px;margin:8px 0 8px}
+.stone .pid{position:absolute;top:12px;left:12px;z-index:2;background:rgba(6,36,26,.88);color:var(--gold2);font:500 10.5px Jost,sans-serif;letter-spacing:.14em;padding:6px 10px;pointer-events:none}
+.stone .kl{display:block;font:500 13px Jost,sans-serif;letter-spacing:.06em;color:var(--velvet);margin:-2px 0 8px}
 .stone .desc{margin:0;font-size:14.5px;color:var(--muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .stone .count{display:block;font-size:12px;color:var(--gold);margin-top:8px;letter-spacing:.06em}
 .stone .enq{align-self:flex-start;margin:16px 26px 26px;background:none;border:0;padding:0 0 4px;font:500 11.5px Jost,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--velvet);border-bottom:1px solid var(--gold);cursor:pointer}
@@ -219,6 +221,7 @@ video.main,iframe.main{background:#000}
 .thumbs{display:flex;gap:6px;padding:8px;flex-wrap:wrap}.thumbs button{padding:0;border:1px solid transparent;background:none;cursor:pointer}.thumbs button[aria-current="true"]{border-color:var(--gold)}.thumbs img{width:58px;height:58px;object-fit:cover;display:block}
 .vthumb{width:58px;height:58px;display:flex;align-items:center;justify-content:center;background:var(--velvet);color:var(--gold2);font-size:18px}
 .dlg .info{padding:46px 40px}
+.did{margin-top:12px;font-size:13px;letter-spacing:.06em;color:var(--muted)}.did b{color:var(--velvet);font-weight:500}
 .dlg h3{font-size:42px;margin:14px 0 16px}
 .dlg ul{padding:0;list-style:none;margin:22px 0 30px;border-top:1px solid var(--line)}
 .dlg li{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--muted)}
@@ -268,12 +271,15 @@ video.main,iframe.main{background:#000}
  .craft{grid-template-columns:1fr 1fr;row-gap:40px}.craft h4{font-size:21px}
  .coll .top{margin-bottom:30px}
  .grid{grid-template-columns:1fr 1fr}
- .stone .txt{padding:16px 14px 2px}.stone h3{font-size:20px}.stone .desc{display:none}.stone .grp{font-size:9px;letter-spacing:.18em}.stone .enq{margin:12px 14px 18px;font-size:10px;letter-spacing:.18em}
+ .stone .txt{padding:16px 14px 2px}.stone h3{font-size:20px}.stone .pid{position:absolute;top:12px;left:12px;z-index:2;background:rgba(6,36,26,.88);color:var(--gold2);font:500 10.5px Jost,sans-serif;letter-spacing:.14em;padding:6px 10px;pointer-events:none}
+.stone .kl{display:block;font:500 13px Jost,sans-serif;letter-spacing:.06em;color:var(--velvet);margin:-2px 0 8px}
+.stone .desc{display:none}.stone .grp{font-size:9px;letter-spacing:.18em}.stone .enq{margin:12px 14px 18px;font-size:10px;letter-spacing:.18em}
  .steps{grid-template-columns:1fr}
  .faq summary{font-size:21px}
  form{grid-template-columns:1fr;padding:30px 22px}
  .fgrid{grid-template-columns:1fr}
- .dlg h3{font-size:34px}
+ .did{margin-top:12px;font-size:13px;letter-spacing:.06em;color:var(--muted)}.did b{color:var(--velvet);font-weight:500}
+.dlg h3{font-size:34px}
  .float-wa span{display:none}.float-wa{padding:14px}
 }
 </style>
@@ -286,6 +292,7 @@ video.main,iframe.main{background:#000}
    EDIT ONLY THIS BLOCK to change products (in index.html).
 
    For each product you can fill in:
+     code        – optional product code shown on the card, e.g. "KG-AQ-01"
      group       – "Loose stones", "Jewellery" or "Carvings and opal"
      name        – the title shown on the website
      colour      – colour of the drawn gem used when there is no photo
@@ -333,58 +340,104 @@ var PRODUCTS = [
 
   /* ---------------- LOOSE STONES ---------------- */
   {
+    code: "KG-AQ-01",
     group: "Loose stones",
     name: "Natural aquamarine",
     colour: "aq",
-    photos: [],
-    videos: [],
-    description: "Clean sea-blue aquamarine, faceted for brilliance and available in calibrated and free sizes.",
-    details: ["Faceted and cabochon", "Calibrated and free size"]
+    photos: ["images/kg-aq-01-1.jpg", "images/kg-aq-01-2.jpg"],
+    videos: ["images/kg-aq-01.mp4"],
+    description: "A single natural aquamarine in a light sea-blue tone, oval faceted for brilliance. Well suited to a statement ring or pendant.",
+    details: ["Weight: 6.80 ct", "Shape and cut: Oval, faceted", "Dimensions: 15 × 11 mm", "Colour: Light sea-blue", "Treatment: Untreated", "Certificate: Available on request", "Price on request"]
   },
   {
+    code: "KG-RU-01",
     group: "Loose stones",
     name: "Natural ruby",
     colour: "ru",
-    photos: [],
-    videos: [],
-    description: "Natural rubies including our speciality star rubies, cut in our own workshop so the star sits centred on the dome.",
-    details: ["Faceted, cabochon and star", "IIG certificate on request"]
+    photos: ["images/kg-ru-01-1.jpg", "images/kg-ru-01-2.jpg"],
+    videos: ["images/kg-ru-01.mp4"],
+    description: "A natural Indian ruby of 8.67 carats in a rich red, oval cut. Certified by IIG as natural ruby, with natural features under magnification.",
+    details: ["Identification: Natural ruby (IIG)", "Weight: 8.67 ct", "Shape and cut: Oval", "Dimensions: 12 × 10 mm", "Colour: Red", "Specific gravity: 3.99", "Refractive index: 1.76 – 1.77", "Hardness: 9", "Magnification: Natural features", "Origin: India", "Treatment: Untreated", "Certificate: IIG report S108515 (Regular type)", "Price on request"]
   },
   {
+    code: "KG-SP-01",
     group: "Loose stones",
-    name: "Spinel ruby",
+    name: "Natural red spinel",
     colour: "sp",
-    photos: [],
-    videos: [],
-    description: "Red spinel with strong colour and lustre, a durable alternative for jewellery production.",
-    details: ["Faceted and cabochon"]
+    photos: ["images/kg-sp-01-1.jpg", "images/kg-sp-01-2.jpg"],
+    videos: ["images/kg-sp-01.mp4"],
+    description: "A natural spinel in a vivid pinkish red, round cut, certified by IIG as natural spinel. A bright, durable stone for fine jewellery.",
+    details: ["Identification: Natural spinel (IIG)", "Weight: 2.05 ct", "Shape and cut: Round", "Dimensions: 6 mm", "Colour: Pinkish red", "Specific gravity: 3.5 – 3.84", "Refractive index: 1.744 – 1.755", "Hardness: 8.5", "Comments: Natural inclusion found", "Treatment: Untreated", "Certificate: IIG report S108517 (Regular type)", "Price on request"]
   },
   {
+    code: "KG-BS-01",
     group: "Loose stones",
     name: "Natural blue sapphire",
     colour: "bs",
-    photos: [],
-    videos: [],
-    description: "Natural blue sapphires and star sapphires, sorted by colour, clarity and size.",
-    details: ["Faceted, cabochon and star", "IIG certificate on request"]
+    photos: ["images/kg-bs-01-1.jpg", "images/kg-bs-01-2.jpg"],
+    videos: ["images/kg-bs-01.mp4"],
+    description: "A natural blue sapphire (Neelam) of 6.81 carats in a deep blue, octagon step cut. Certified by IIG as natural blue sapphire, with natural features under magnification.",
+    details: ["Identification: Natural blue sapphire (IIG)", "Weight: 6.81 ct", "Shape and cut: Octagon (step cut)", "Dimensions: 12 × 9 mm", "Colour: Blue", "Specific gravity: 3.98 – 4.06", "Refractive index: 1.768 – 1.772", "Hardness: 9", "Magnification: Natural features", "Also known as: Neelam", "Treatment: Untreated", "Certificate: IIG report S108513 (Regular type)", "Price on request"]
   },
   {
+    code: "KG-BS-02",
+    group: "Loose stones",
+    name: "Natural blue sapphire",
+    colour: "bs",
+    photos: ["images/kg-bs-02-1.jpg", "images/kg-bs-02-2.jpg"],
+    videos: ["images/kg-bs-02.mp4"],
+    description: "A natural blue sapphire (Neelam) of 7.00 carats in a deep blue, oval faceted. Certified by IIG as natural blue sapphire, with natural features under magnification.",
+    details: ["Identification: Natural blue sapphire (IIG)", "Weight: 7.00 ct", "Shape and cut: Oval, faceted", "Dimensions: 11 × 9 mm", "Colour: Blue", "Specific gravity: 3.98 – 4.06", "Refractive index: 1.768 – 1.772", "Hardness: 9", "Magnification: Natural features", "Also known as: Neelam", "Treatment: Untreated", "Certificate: IIG report S108511 (Regular type)", "Price on request"]
+  },
+  {
+    code: "KG-BS-03",
+    group: "Loose stones",
+    name: "Natural blue sapphire",
+    colour: "bs",
+    photos: ["images/kg-bs-03-1.jpg", "images/kg-bs-03-2.jpg"],
+    videos: ["images/kg-bs-03.mp4"],
+    description: "A natural blue sapphire (Neelam) of 2.27 carats in a rich blue, square step cut. Certified by IIG as natural blue sapphire, with natural features under magnification.",
+    details: ["Identification: Natural blue sapphire (IIG)", "Weight: 2.27 ct", "Shape and cut: Square (step cut)", "Dimensions: 8 × 8 mm", "Colour: Blue", "Specific gravity: 3.98 – 4.06", "Refractive index: 1.768 – 1.772", "Hardness: 9", "Magnification: Natural features", "Also known as: Neelam", "Treatment: Untreated", "Certificate: IIG report S108514 (Regular type)", "Price on request"]
+  },
+  {
+    code: "KG-EM-01",
     group: "Loose stones",
     name: "Natural emerald",
     colour: "em",
-    photos: [],
-    videos: [],
-    description: "Natural emeralds, faceted and cabochon, with treatments disclosed on every piece.",
-    details: ["Faceted and cabochon", "IIG certificate on request"]
+    photos: ["images/kg-em-01-1.jpg", "images/kg-em-01-2.jpg"],
+    videos: ["images/kg-em-01.mp4"],
+    description: "A natural emerald (Panna) of 4.20 carats in a lively green, octagon step cut. Certified by IIG as natural emerald, with natural features under magnification.",
+    details: ["Identification: Natural emerald (IIG)", "Weight: 4.20 ct", "Shape and cut: Octagon (step cut)", "Dimensions: 11 × 9 mm", "Colour: Green", "Specific gravity: 2.76", "Refractive index: 1.564 – 1.595", "Hardness: 7.5 – 8", "Magnification: Natural features", "Also known as: Panna", "Treatment: Untreated", "Certificate: IIG report S108508 (Regular type)", "Price on request"]
   },
   {
+    code: "KG-EM-02",
+    group: "Loose stones",
+    name: "Natural emerald",
+    colour: "em",
+    photos: ["images/kg-em-02-1.jpg", "images/kg-em-02-2.jpg"],
+    videos: ["images/kg-em-02.mp4"],
+    description: "A natural emerald (Panna) of 3.18 carats in a fresh green, oval faceted. Certified by IIG as natural emerald, with natural features under magnification.",
+    details: ["Identification: Natural emerald (IIG)", "Weight: 3.18 ct", "Shape and cut: Oval, faceted", "Dimensions: 12 × 10 mm", "Colour: Green", "Specific gravity: 2.76", "Refractive index: 1.564 – 1.595", "Hardness: 7.5 – 8", "Magnification: Natural features", "Also known as: Panna", "Treatment: Untreated", "Certificate: IIG report S108507 (Regular type)", "Price on request"]
+  },
+  {
+    code: "KG-EM-03",
+    group: "Loose stones",
+    name: "Natural emerald cabochon",
+    colour: "em",
+    photos: ["images/kg-em-03-1.jpg", "images/kg-em-03-2.jpg"],
+    videos: ["images/kg-em-03.mp4"],
+    description: "A large natural emerald (Panna) cabochon of 30.62 carats, a smooth elongated oval dome in soft green with natural veining. Certified by IIG as natural emerald. A statement piece for pendants or collectors.",
+    details: ["Identification: Natural emerald (IIG)", "Weight: 30.62 ct", "Shape and cut: Oval, cabochon", "Dimensions: 25 × 14 mm", "Colour: Green", "Specific gravity: 2.76", "Refractive index: 1.564 – 1.595", "Hardness: 7.5 – 8", "Magnification: Natural features", "Also known as: Panna", "Treatment: Untreated", "Certificate: IIG report S108510 (Regular type)", "Price on request"]
+  },
+  {
+    code: "KG-DI-01",
     group: "Loose stones",
     name: "Natural diamond",
     colour: "di",
-    photos: [],
-    videos: [],
-    description: "Natural diamonds in parcels and calibrated melee for jewellery manufacturing.",
-    details: ["Parcels and melee"]
+    photos: ["images/kg-di-01-1.jpg", "images/kg-di-01-2.jpg"],
+    videos: ["images/kg-di-01.mp4"],
+    description: "A natural round brilliant diamond of 0.878 carats in F colour, unmounted. Graded by Gempariksha Gemological Laboratories (GPL) with an international grading certificate.",
+    details: ["Identification: Natural diamond (GPL)", "Weight: 0.878 ct", "Shape and cut: Round, brilliant", "Measurements: 5.93 – 5.96 × 3.75 mm", "Colour grade: F", "Clarity grade: I3", "Cut grade: Fair", "Refractive index: 2.42", "Specific gravity: 3.52", "Hardness: 10", "Treatment: Untreated", "Certificate: GPL international grading certificate No. 092520525526", "Price on request"]
   },
   {
     group: "Loose stones",
@@ -443,22 +496,34 @@ var PRODUCTS = [
 
   /* ---------------- JEWELLERY ---------------- */
   {
+    code: "KG-JW-02",
     group: "Jewellery",
-    name: "Silver natural emerald ring",
+    name: "Silver ring with Colombian emerald",
     colour: "em",
-    photos: [],
-    videos: [],
-    description: "Natural emerald set in silver.",
-    details: []
+    photos: ["images/kg-jw-02-0.jpg", "images/kg-jw-02-1.jpg", "images/kg-jw-02-2.jpg"],
+    videos: ["images/kg-jw-02.mp4"],
+    description: "A bold silver statement ring set with a natural Colombian emerald (Panna) in a cushion cut, bezel-set and surrounded by rows of pavé-set accent stones. The emerald is certified by IIG as natural.",
+    details: ["Centre stone: Natural emerald (IIG)", "Origin: Colombia", "Metal: Silver", "Shape and cut: Cushion cut", "Colour: Green", "Gross weight: 11.96 g", "Specific gravity: 2.76", "Refractive index: 1.564 – 1.595", "Hardness: 7.5 – 8", "Magnification: Natural features", "Also known as: Panna", "Treatment: Untreated", "Certificate: IIG report S108518 (Regular type)", "Price on request"]
   },
   {
+    code: "KG-JW-03",
+    group: "Jewellery",
+    name: "Silver ring with Sri Lankan yellow sapphire",
+    colour: "cb",
+    photos: ["images/kg-jw-03-1.jpg", "images/kg-jw-03-2.jpg", "images/kg-jw-03-3.jpg"],
+    videos: [],
+    description: "A silver ring set with a natural Sri Lankan yellow sapphire (Pukhraj) in an oval mixed cut, framed by a halo of white accent stones, with sculpted detailing on the shoulders. Tested by Advance Gem Research Lab, Jaipur.",
+    details: ["Centre stone: Natural yellow sapphire (AGR Lab)", "Species: Corundum", "Origin: Sri Lanka", "Metal: Silver", "Shape and cut: Oval, mixed cut", "Stone dimensions: 10.59 × 9.28 mm", "Colour: Yellow", "Refractive index: 1.760 – 1.770 (birefringence 0.010)", "Gross weight: 13.358 g", "Also known as: Pukhraj", "Treatment: Untreated", "Certificate: AGR Lab gemological report SA224481760 (25 Jan 2025)", "Price on request"]
+  },
+  {
+    code: "KG-JW-01",
     group: "Jewellery",
     name: "Natural emerald ring",
     colour: "em",
-    photos: [],
-    videos: [],
-    description: "Ring set with a natural emerald.",
-    details: []
+    photos: ["images/kg-jw-01-0.jpg", "images/kg-jw-01-1.jpg", "images/kg-jw-01-2.jpg"],
+    videos: ["images/kg-jw-01.mp4"],
+    description: "A statement ring set with a natural emerald (Panna) in a cushion cut, held in four prongs and framed by a halo of white accent stones. The emerald is certified by IIG as natural.",
+    details: ["Centre stone: Natural emerald (IIG)", "Shape and cut: Cushion cut", "Colour: Green", "Gross weight: 10.48 g", "Specific gravity: 2.76", "Refractive index: 1.564 – 1.595", "Hardness: 7.5 – 8", "Magnification: Natural features", "Also known as: Panna", "Treatment: Untreated", "Certificate: IIG report S108519 (Regular type)", "Price on request"]
   },
   {
     group: "Jewellery",
@@ -735,11 +800,16 @@ var PRODUCTS = [
   var cur = "All", chips = document.getElementById("chips"), grid = document.getElementById("stone-grid"),
       sel = document.querySelector('select[name="stone"]'), dlg = document.getElementById("pd"), body = document.getElementById("pd-body");
   sel.innerHTML = list.map(function (p) { return "<option>" + esc(p.name) + "</option>"; }).join("") + "<option>Pearls</option><option>Other</option>";
+  function keyLine(p) {
+    var w = "", s = "";
+    p.details.forEach(function (d) { if (/^Weight:/i.test(d)) w = d.replace(/^Weight:\s*/i, ""); if (/^Shape and cut:/i.test(d)) s = d.replace(/^Shape and cut:\s*/i, "").split(",")[0]; });
+    return (w || s) ? '<span class="kl">' + esc([w, s].filter(Boolean).join(" · ")) + "</span>" : "";
+  }
   function card(p, i) {
     var extra = [p.photos.length > 1 ? p.photos.length + " photos" : "", p.videos.length ? "▶ " + p.videos.length + (p.videos.length > 1 ? " videos" : " video") : ""].filter(Boolean).join(" · ");
-    return '<div class="stone"><button class="open" type="button" data-open="' + i + '"><div class="pic">' +
+    return '<div class="stone">' + (p.code ? '<span class="pid">ID ' + esc(p.code) + "</span>" : "") + '<button class="open" type="button" data-open="' + i + '"><div class="pic">' +
       (p.photos.length ? '<img src="' + esc(p.photos[0]) + '" alt="' + esc(p.name) + '" loading="lazy">' : svgFor(p)) +
-      '</div><div class="txt"><span class="grp">' + esc(p.group) + "</span><h3>" + esc(p.name) + '</h3><p class="desc">' + esc(p.description || "Size, weight and piece count on request") + "</p>" +
+      '</div><div class="txt"><span class="grp">' + esc(p.group) + "</span><h3>" + esc(p.name) + '</h3>' + keyLine(p) + '<p class="desc">' + esc(p.description || "Size, weight and piece count on request") + "</p>" +
       (extra ? '<span class="count">' + extra + "</span>" : "") + '</div></button><button class="enq" type="button" data-i="' + i + '">Enquire →</button></div>';
   }
   function draw() {
@@ -756,9 +826,9 @@ var PRODUCTS = [
       }).join("") + "</div>" : "");
       body._media = media; body._name = p.name;
     } else main = svgFor(p, "main-svg");
-    body.innerHTML = '<div class="media">' + main + '</div><div class="info"><span class="eyebrow">' + esc(p.group) + '</span><h3 id="pd-title">' + esc(p.name) + "</h3><p>" + esc(p.description || "") + "</p><ul>" +
-      p.details.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "<li>Size, weight and piece count on request</li><li>Treatments disclosed</li></ul>" +
-      '<div class="acts"><button class="btn dark" type="button" data-n="' + esc(p.name) + '">Request a quote</button><a class="btn wa" target="_blank" rel="noopener" href="' + waLink("Hello Kubra Gems, I am interested in: " + p.name) + '">WhatsApp</a></div></div>';
+    body.innerHTML = '<div class="media">' + main + '</div><div class="info"><span class="eyebrow">' + esc(p.group) + '</span>' + (p.code ? '<div class="did">Product ID: <b>' + esc(p.code) + "</b></div>" : "") + '<h3 id="pd-title">' + esc(p.name) + "</h3><p>" + esc(p.description || "") + "</p><ul>" +
+      p.details.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + (p.code ? "" : "<li>Size, weight and piece count on request</li><li>Treatments disclosed</li>") + "</ul>" +
+      '<div class="acts"><button class="btn dark" type="button" data-n="' + esc(p.name) + '" data-c="' + esc(p.code || "") + '">Request a quote</button><a class="btn wa" target="_blank" rel="noopener" href="' + waLink("Hello Kubra Gems, I am interested in: " + p.name + (p.code ? " (" + p.code + ")" : "")) + '">WhatsApp</a></div></div>';
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
   }
   chips.addEventListener("click", function (e) { var g = e.target.getAttribute("data-g"); if (g) { cur = g; draw(); } });
@@ -766,7 +836,7 @@ var PRODUCTS = [
     if (b.hasAttribute("data-i")) enquireName(list[+b.getAttribute("data-i")].name); else open(+b.getAttribute("data-open")); });
   document.getElementById("specs").addEventListener("click", function (e) { var b = e.target.closest("[data-spec]"); if (b) enquireName(specs[+b.getAttribute("data-spec")][4]); });
   body.addEventListener("click", function (e) { var t = e.target.closest("[data-m],[data-n]"); if (!t) return;
-    if (t.hasAttribute("data-n")) return enquireName(t.getAttribute("data-n"));
+    if (t.hasAttribute("data-n")) { var c = t.getAttribute("data-c"), nt = document.querySelector('textarea[name="notes"]'); if (c && nt.value.indexOf(c) < 0) nt.value = ("Product code: " + c + "\n" + nt.value).trim(); return enquireName(t.getAttribute("data-n")); }
     document.getElementById("pd-main").innerHTML = mediaHtml(body._media[+t.getAttribute("data-m")], body._name);
     body.querySelectorAll(".thumbs button").forEach(function (b) { b.setAttribute("aria-current", b === t); }); });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
