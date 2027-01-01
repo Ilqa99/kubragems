@@ -318,9 +318,7 @@ video.main,iframe.main{background:#000}
    ===================================================================== */
 
 var CONTACT = {
-  email: "kubragemsinfo@gmail.com",
-  phone: "9620796052",
-  whatsapp: "919620796052"                    // country code + number, no + or spaces
+  email: "kubragemsinfo@gmail.com"
 };
 
 /* ---- SITE PHOTOS (optional) ----
@@ -927,7 +925,7 @@ var PRODUCTS = [
 </div></section>
 
 <section id="faq" class="dark grain"><div class="wrap faq">
-<div class="head rv" style="margin:0"><span class="eyebrow">Questions from buyers</span><h2>Before you <span class="ital">source</span></h2><p>Anything else, ask us on WhatsApp or email and we will reply within one business day.</p></div>
+<div class="head rv" style="margin:0"><span class="eyebrow">Questions from buyers</span><h2>Before you <span class="ital">source</span></h2><p>Anything else, email us and we will reply within one business day.</p></div>
 <div class="rv d1">
 <details open><summary>Do you disclose treatments?</summary><p>Yes. Every stone is described honestly and treatments are disclosed on every piece.</p></details>
 <details><summary>Do your stones come with certificates?</summary><p>Yes. Many pieces already carry reports from independent labs such as IIG, GPL and AGR, shown on each listing. For any other stone, a certificate is available on request. Tick "Lab certificate required" in your enquiry.</p></details>
@@ -944,7 +942,6 @@ var PRODUCTS = [
 <h2>Tell us what you <span class="ital">need</span></h2>
 <p>We reply with availability and pricing within one business day.</p>
 <ul class="clist">
-<li><b>WhatsApp and phone</b><a id="c-phone" href="#"></a></li>
 <li><b>Email</b><a id="c-mail" href="#"></a></li>
 <li><b>Office</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Sathnoor+Circle+Bengaluru+562160" target="_blank" rel="noopener">Office 1409, Sathnoor Circle, Bengaluru South – 562160, India</a></li>
 </ul>
@@ -969,12 +966,11 @@ var PRODUCTS = [
 <div class="fgrid">
 <div><a class="logo" href="#top"><b>KUBRA</b><small>GEMS · EST. 1996</small></a><p style="margin-top:22px;max-width:36ch">Manufacturers, exporters and importers of precious and semi-precious stones and diamonds. Specialists in star rubies, star sapphires, emeralds and pearls.</p></div>
 <div><h4>Visit us</h4><p>Office 1409, Sathnoor Circle</p><p>Bengaluru South – 562160</p><p>India</p><p class="prop">Rafeeq Ahmed Khan<small>Proprietor</small></p></div>
-<div><h4>Contact</h4><p><a id="f-phone" href="#"></a></p><p><a id="f-mail" href="#"></a></p><p><a id="f-wa" href="#" target="_blank" rel="noopener">WhatsApp</a></p></div>
+<div><h4>Contact</h4><p><a id="f-mail" href="#"></a></p></div>
 </div>
 <div class="copy"><span>© <span id="yr">2026</span> Kubra Gems · Est. 1996</span><span>Exports · Imports · Bengaluru</span></div>
 </div></footer>
 
-<a class="float-wa" id="float-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp us"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3z"/></svg><span>WhatsApp us</span></a>
 <dialog id="pd" aria-labelledby="pd-title"><button class="x" type="button" aria-label="Close" onclick="this.closest('dialog').close()">×</button><div class="dlg" id="pd-body"></div></dialog>
 
 <script>
@@ -1022,7 +1018,6 @@ var PRODUCTS = [
   }
   var list = (window.PRODUCTS || []).map(function (p) { p.photos = p.photos || []; p.videos = p.videos || []; p.details = p.details || []; return p; });
   var info = window.CONTACT || {}, SP = window.SITE_PHOTOS || {};
-  function waLink(t) { return "https://wa.me/" + info.whatsapp + "?text=" + encodeURIComponent(t); }
 
   /* hero */
   var stage = document.getElementById("stage");
@@ -1087,7 +1082,7 @@ var PRODUCTS = [
     } else main = svgFor(p, "main-svg");
     body.innerHTML = '<div class="media">' + main + '</div><div class="info"><span class="eyebrow">' + esc(p.group) + '</span>' + (p.code ? '<div class="did">Product ID: <b>' + esc(p.code) + "</b></div>" : "") + '<h3 id="pd-title">' + esc(p.name) + "</h3><p>" + esc(p.description || "") + "</p><ul>" +
       p.details.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + (p.code ? "" : "<li>Size, weight and piece count on request</li><li>Treatments disclosed</li>") + "</ul>" +
-      '<div class="acts"><button class="btn dark" type="button" data-n="' + esc(p.name) + '" data-c="' + esc(p.code || "") + '">Request a quote</button><a class="btn wa" target="_blank" rel="noopener" href="' + waLink("Hello Kubra Gems, I am interested in: " + p.name + (p.code ? " (" + p.code + ")" : "")) + '">WhatsApp</a></div></div>';
+      '<div class="acts"><button class="btn dark" type="button" data-n="' + esc(p.name) + '" data-c="' + esc(p.code || "") + '">Request a quote</button></div></div>';
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
   }
   chips.addEventListener("click", function (e) { var g = e.target.getAttribute("data-g"); if (g) { cur = g; draw(); } });
@@ -1107,10 +1102,7 @@ var PRODUCTS = [
     location.href = "mailto:" + info.email + "?subject=" + encodeURIComponent("Trade enquiry: " + g("stone")) + "&body=" + encodeURIComponent(txt);
     document.getElementById("fm").textContent = "Opening your email app to send the enquiry.";
   });
-  ["c-phone", "f-phone"].forEach(function (id) { var a = document.getElementById(id); a.textContent = "+91 " + info.phone; a.href = "tel:+91" + info.phone; });
   ["c-mail", "f-mail"].forEach(function (id) { var a = document.getElementById(id); a.textContent = info.email; a.href = "mailto:" + info.email; });
-  var wa = waLink("Hello Kubra Gems, I would like to enquire about your stones.");
-  document.getElementById("float-wa").href = wa; document.getElementById("f-wa").href = wa;
   document.getElementById("yr").textContent = new Date().getFullYear();
   draw();
 
